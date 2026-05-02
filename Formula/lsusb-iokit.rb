@@ -1,9 +1,9 @@
 class LsusbIokit < Formula
   desc "macOS-native lsusb implementation built with Swift and IOKit"
-  homepage "https://github.com/YOUR_GITHUB_USERNAME/lsusb-iokit"
-  url "https://github.com/YOUR_GITHUB_USERNAME/lsusb-iokit/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "REPLACE_WITH_REAL_SHA256"
-  license "REPLACE_WITH_SPDX_LICENSE"
+  homepage "https://github.com/qianzhoushi/lsusb-iokit"
+  url "https://github.com/qianzhoushi/lsusb-iokit/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "4677c45304e7839308274ff31eca39db8e5367bda0f41918f13cccea6c48d498"
+  license "MIT"
 
   depends_on :macos
   depends_on xcode: ["15.0", :build]
