@@ -1,0 +1,30 @@
+class __CLASS_NAME__ < Formula
+  desc "__SHORT_DESCRIPTION__"
+  homepage "https://github.com/__GITHUB_USERNAME__/__REPO_NAME__"
+  url "https://github.com/__GITHUB_USERNAME__/__REPO_NAME__/archive/refs/tags/__VERSION_TAG__.tar.gz"
+  sha256 "__SHA256__"
+  license "__SPDX_LICENSE__"
+
+  depends_on :macos
+  depends_on xcode: ["15.0", :build]
+
+  def install
+    system "mkdir", "-p", ".swift-cache", ".build"
+    system(
+      "env",
+      "CLANG_MODULE_CACHE_PATH=#{buildpath}/.swift-cache",
+      "swift",
+      "build",
+      "--disable-sandbox",
+      "--build-path",
+      "#{buildpath}/.build",
+      "-c",
+      "release"
+    )
+    bin.install buildpath/".build/release/__BINARY_NAME__"
+  end
+
+  test do
+    system "#{bin}/__BINARY_NAME__", "--help"
+  end
+end
